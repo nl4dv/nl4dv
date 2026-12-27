@@ -76,8 +76,10 @@ class DataGenie:
         User can choose to manually initialize data
 
         """
-        self.nl4dv_instance.data_url = data_url if data_url is not None else self.nl4dv_instance.data_url
-        self.nl4dv_instance.data_value = data_value if data_value is not None else self.nl4dv_instance.data_value
+        # An explicitly supplied dataset replaces the previous source.
+        if data_url is not None or data_value is not None:
+            self.nl4dv_instance.data_url = data_url
+            self.nl4dv_instance.data_value = data_value
         self.nl4dv_instance.data_url_type = None
 
         # initialize values
@@ -98,6 +100,7 @@ class DataGenie:
                 self.data = pd.read_json(self.nl4dv_instance.data_url).to_dict('records')
 
         elif self.nl4dv_instance.data_value is not None:
+            data_value = self.nl4dv_instance.data_value
             if isinstance(data_value, pd.DataFrame):
                 self.data = data_value.to_dict('records')
             elif isinstance(data_value, list):
